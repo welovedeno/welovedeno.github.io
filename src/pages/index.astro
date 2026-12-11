@@ -1,58 +1,117 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				padding: 2rem 0 2.5rem;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.hero h1 {
+				font-size: 2.35rem;
+				line-height: 1.15;
+				margin-bottom: 1rem;
+			}
+			.lead {
+				font-size: 1.15rem;
+				color: rgb(var(--gray-dark));
+				margin-bottom: 1.75rem;
+			}
+			.cta-group {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.85rem;
+			}
+			.btn {
+				display: inline-block;
+				padding: 0.7rem 1.25rem;
+				border-radius: 6px;
+				font-weight: 700;
+				text-decoration: none;
+			}
+			.btn-primary {
+				background: var(--accent);
+				color: #fff;
+			}
+			.btn-primary:hover {
+				background: var(--accent-dark);
+				color: #fff;
+			}
+			.btn-secondary {
+				border: 2px solid rgb(var(--gray-dark));
+				color: rgb(var(--black));
+			}
+			.btn-secondary:hover {
+				background: rgb(var(--gray-light));
+			}
+			.pillars {
+				padding-top: 2rem;
+			}
+			.pillars h2 {
+				font-size: 1.4rem;
+				margin-bottom: 1rem;
+			}
+			.pillars ul {
+				padding-left: 1.25rem;
+				line-height: 1.7;
+			}
+			.pillars li {
+				margin-bottom: 0.6rem;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero">
+				<h1>A Web-Standards, Community-Driven Future for Deno</h1>
+				<p class="lead">
+					Following Deno's acquisition and the wind-down of standalone runtime development,
+					<strong>welovedeno</strong> is an open hub evaluating the post-fork landscape and
+					building consensus around a lean, long-lived JavaScript and TypeScript runtime.
+				</p>
+				<div class="cta-group">
+					<a class="btn btn-primary" href="/blog">Read the Essays</a>
+					<a
+						class="btn btn-secondary"
+						href="https://welovedeno.github.io/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Join the Forum (GitHub Discussions)
+					</a>
+				</div>
+			</section>
+
+			<section class="pillars">
+				<h2>What We Are Evaluating</h2>
+				<ul>
+					<li>
+						<strong>Web Standards First:</strong> Standard Web APIs, native TypeScript, and URL/JSR
+						imports over legacy ecosystems.
+					</li>
+					<li>
+						<strong>De-emphasizing Node Compatibility:</strong> Cutting <code>npm</code> and
+						<code>node:*</code> maintenance bloat to keep the runtime fast, clean, and sustainable.
+					</li>
+					<li>
+						<strong>Security by Default:</strong> Preserving explicit permission sandboxes and
+						exploring finer-grained module isolation.
+					</li>
+					<li>
+						<strong>Great Built-in Tooling &amp; Open Governance:</strong> Keeping the single-binary
+						developer workflow (<code>fmt</code>, <code>lint</code>, <code>test</code>,
+						<code>compile</code>) backed by multi-maintainer governance.
+					</li>
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>
